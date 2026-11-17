@@ -40,26 +40,26 @@ group_names <- c(
   "Arm 5: SBT, SBT, No, No",
   "Arm 6: SBT, No, SBT, No"
 )
-
+group_names <- group_names[c(1, 2, 4, 6, 3, 5)]
 color.arm <- data.frame(arms = group_names, color = Colo)
 Title.1 <- TeX(" (A) Using Kenya's data only")
 ATE.1 <- colSums(JSTVC_Kenya.ATE)
 
 ATE.2 <- True.Kenya[5, ] - True.Kenya[1, ]
-Title.2 <- " (B) Reduction-based"
+Title.2 <- " (B) Observed reduction (OR)"
 
 ranking.1 <- order(as.numeric(ATE.1))
 ranking.2 <- order(as.numeric(ATE.2))
 
-group_names <- group_names[order(ATE.1)]
+# group_names <- group_names[order(ATE.1)]
 causal_effect.1 <- ATE.1[order(ATE.1)]
 causal_effect.2 <- ATE.2[order(ATE.1)]
 
 xlim.1 <- c(-1, 0)
 xlim.2 <- c(-0.3, 0)
 
-text_shift.1 <- 0.05
-text_shift.2 <- 0.04
+text_shift.1 <- 0.06
+text_shift.2 <- 0.045
 
 panel.width <- c(0.7, 0.5, 0.5)
 
@@ -116,7 +116,7 @@ for (i in seq_along(group_names)) {
   text(
     x = causal_effect.1[i] + text_shift.1,
     y = y_center,
-    labels = sprintf("%.2f", causal_effect.1[i]),
+    labels = sprintf("%.3f", causal_effect.1[i]),
     col = "black",
     adj = 0.4
   )
@@ -133,7 +133,7 @@ plot(
 )
 axis(1, labels = FALSE, tck = 0)
 mtext(Title.2, side = 3, line = 2.8, adj = 0.1, cex = 1.3)
-mtext(expression(ATE == Y[5] - Y[1]), side = 3, line = 0.2, adj = 0.95, cex = 1)
+mtext(expression(OR == Y[5] - Y[1]), side = 3, line = 0.2, adj = 0.95, cex = 1)
 mtext(
   paste0(
     "(", ranking.2[1], ", ", ranking.2[2], ", ", ranking.2[3], ", ",
@@ -158,7 +158,7 @@ for (i in seq_along(group_names)) {
   text(
     x = causal_effect.2[i] + text_shift.2,
     y = y_center,
-    labels = sprintf("%.2f", causal_effect.2[i]),
+    labels = sprintf("%.3f", causal_effect.2[i]),
     col = "black",
     adj = 0.7
   )

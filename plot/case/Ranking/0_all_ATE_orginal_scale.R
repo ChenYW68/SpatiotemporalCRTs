@@ -3,7 +3,7 @@ rm(list = ls())
 source("./LoadPackages/RDependPackages.R")
 source(normalizePath("./JSTVC/R/util.R"))
 
-set.seed(12345)
+
 
 posterior_sample_size <- 5000
 
@@ -318,6 +318,8 @@ True. <- compute_true_prevalence(Score_Data)
 True.Kenya <- compute_true_prevalence(Kenya.Score.Data)
 True.Tanzania <- compute_true_prevalence(Tanzania.Score.Data)
 
+
+set.seed(12345)
 #1. JSTVC_IE
 print("Evaluating ATEs from JSTVC without IEs ...")
 JSTVC_IE.results <- compute_country_ate(
@@ -330,12 +332,14 @@ JSTVC_IE.ATE <- JSTVC_IE.results$ATE
 
 #2.1 JSTVC
 print("Evaluating ATEs using JSTVC with standard configurations ...")
+#JSTVC_Xi_IEt_VB_pow_decay_loglog_11.RData
 JSTVC.results <- compute_country_ate(
   score_data = Score_Data,
   fit_file = "./result/case/JSTVC_Xi_IEt_VB_pow_decay_loglog_11.RData",
   transform_fn = inverse_cloglog
 )
 JSTVC.ATE <- JSTVC.results$ATE
+
 
 #2.2 JSTVC exp
 print("Evaluating ATEs using JSTVC with the exponential decay function ...")
@@ -444,6 +448,22 @@ JSTVC_non_decay.results <- compute_country_ate(
 )
 JSTVC_non_decay.ATE <- JSTVC_non_decay.results$ATE
 
+#2.11 JSTVC with orthogonal projection
+JSTVC_OP.results <- compute_country_ate(
+  score_data = Score_Data,
+  fit_file = "./result/case/JSTVC_(vii)_OP_11.RData",
+  transform_fn = inverse_cloglog
+)
+JSTVC_OP.ATE <- JSTVC_OP.results$ATE
+
+
+#2.12 JSTVC with ensemble Kalman smoothing
+JSTVC_smooth.results <- compute_country_ate(
+  score_data = Score_Data,
+  fit_file = "./result/case/JSTVC_(viii)_smoothing_11.RData",
+  transform_fn = inverse_cloglog
+)
+JSTVC_smooth.ATE <- JSTVC_smooth.results$ATE
 
 #3 Competing methods
 competing_fits <- fit_competing_inla_models(
@@ -494,7 +514,9 @@ ATE_by_model <- list(
   JSTVC_spIE_10.ATE = JSTVC_spIE_10.ATE,
   JSTVC_spIE_30.ATE = JSTVC_spIE_30.ATE,
   JSTVC_spIE_50.ATE = JSTVC_spIE_50.ATE,
-  JSTVC_non_decay.ATE = JSTVC_non_decay.ATE
+  JSTVC_non_decay.ATE = JSTVC_non_decay.ATE,
+  JSTVC_OP.ATE = JSTVC_OP.ATE,
+  JSTVC_smooth.ATE = JSTVC_smooth.ATE
 )
 
 save(
@@ -534,6 +556,10 @@ save(
   JSTVC_spIE_50.ATE,
   JSTVC_non_decay.results,
   JSTVC_non_decay.ATE,
+  JSTVC_OP.results,
+  JSTVC_OP.ATE,
+  JSTVC_smooth.results,
+  JSTVC_smooth.ATE,
   file = file.path(output_dir, "all_ATE_orginal_scale.RData")
 )
 

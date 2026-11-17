@@ -4,6 +4,10 @@ load("./data/Kenya_Score_Data_r.RData")
 library(RColorBrewer)
 
 da <- Kenya_Score_Data[Kenya_Score_Data$Year  == 2011, c(1, 3, 6:8, 23)]
+da$flag <- factor(da$flag,
+                  levels = c("Northwestern", "Northeastern", "Southern"))
+
+
 p1 <- ggmap(ken.map, darken = c(0, "white")) +
   geom_point(data = da, aes(x = Longitude,
                             y = Latitude,
@@ -11,10 +15,17 @@ p1 <- ggmap(ken.map, darken = c(0, "white")) +
                             shape = as.factor(flag),
                             col = (Prevalence)),
              size = 5) +
-  scale_shape_manual("Subregions in Kenya ", values = c(20, 18, 17)
-                     , label = c("Northwest",
-                                 "Northeast",
-                                 "South")
+  scale_shape_manual(
+    "\n Subregions in Kenya ",
+    values = c("Northwestern" = 18,
+               "Northeastern" = 20,
+               "Southern" = 17),
+    breaks = c("Northwestern",
+               "Northeastern",
+               "Southern"),
+    labels = c("Northwest",
+               "Northeast",
+               "South")
   ) +
   scale_alpha_manual("", values = c(0.5, 0.5, 0.5)) +
   coord_fixed(ylim = c(-0.6, 0), xlim = c(34, 35)) +
@@ -61,7 +72,8 @@ ggsave(p1, file = paste0("./figure/Fig2_2_Kenya.pdf"),
 
 load("./data/Tanzania_Score_Data_r.RData")
 da <- Tanzania_Score_Data[Tanzania_Score_Data$Year  == 2011, c(1, 3, 6:8, 23)]
-
+da$flag <- factor(da$flag,
+                  levels = c("Western", "Eastern"))
 
 p2 <- ggmap(tan.map, darken = c(0, "white")) +
   geom_point(data = da, aes(x = Longitude,
@@ -70,8 +82,12 @@ p2 <- ggmap(tan.map, darken = c(0, "white")) +
                             shape = as.factor(flag),
                             color  = Prevalence),
              size = 5) +
-  scale_shape_manual("\n Subregions in Tanzania ", values = c(20, 18, 17)
-                     , label = c("West", "East")) +
+  scale_shape_manual(
+    "\n Subregions in Tanzania ",
+    values = c("Western" = 18, "Eastern" = 20),
+    breaks = c("Western", "Eastern"),
+    labels = c("West", "East")
+  ) +
   coord_fixed(xlim = c(31.5, 34),
               ylim = c(-3, -2)) +
   scale_x_continuous(limits = c(31.5, 34),

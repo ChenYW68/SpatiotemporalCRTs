@@ -4,8 +4,8 @@
 #' @param adjacent.matrix Adjacency matrix for sampled locations.
 #' @param loc Coordinate column names.
 #' @param pred.coords Prediction coordinate data.
-#' @param BAUs.Dist Distance matrix among basic areal units.
-#' @param H.Grid_dist Distance matrix between prediction sites and grid nodes.
+#' @param BAUs.Dist Distance matrix among basic areal units (in km).
+#' @param H.Grid_dist Distance matrix between prediction sites and grid nodes (in km).
 #' @param R.sqrt Partitioning depth parameter.
 #' @param site.id Site identifier column name.
 #' @param sub.group Subgroup column name.

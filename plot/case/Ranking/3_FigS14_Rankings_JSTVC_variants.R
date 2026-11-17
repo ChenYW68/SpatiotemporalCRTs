@@ -42,7 +42,7 @@ group_names <- c(
   "Arm 5: SBT, SBT, No, No",
   "Arm 6: SBT, No, SBT, No"
 )
-
+group_names <- group_names[c(1, 2, 4, 6, 3, 5)]
 color.arm <- data.frame(arms = group_names, color = Colo)
 
 Title.1 <- TeX(" (A) Using exponential decay function")
@@ -62,7 +62,7 @@ ranking.2 <- order(as.numeric(ATE.2))
 ranking.3 <- order(as.numeric(ATE.3))
 ranking.4 <- order(as.numeric(ATE.4))
 
-group_names <- group_names[order(ATE.1)]
+# group_names <- group_names[order(ATE.1)]
 causal_effect.1 <- ATE.1[order(ATE.1)]
 causal_effect.2 <- ATE.2[order(ATE.1)]
 causal_effect.3 <- ATE.3[order(ATE.1)]
@@ -82,7 +82,7 @@ panel.width.1 <- 0.6
 panel.width.2 <- 0.4
 panel.width.3 <- 0.7
 panel.width.4 <- 0.65
-panel.width.5 <- 0.52
+panel.width.5 <- 0.47
 
 pdf(
   file = file.path(figure_dir, "FigS14_Ranks_exp_orgin_mcmc_outlier.pdf"),

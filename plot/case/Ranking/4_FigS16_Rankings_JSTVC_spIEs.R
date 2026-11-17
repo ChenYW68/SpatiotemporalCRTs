@@ -55,7 +55,7 @@ ranking.1 <- order(as.numeric(ATE.1))
 ranking.2 <- order(as.numeric(ATE.2))
 ranking.3 <- order(as.numeric(ATE.3))
 
-group_names <- group_names[order(ATE.1)]
+group_names <- group_names[c(1, 2, 4, 6, 3, 5)]
 color.arm <- data.frame(arms = group_names, color = Colo)
 
 causal_effect.1 <- ATE.1[order(ATE.1)]
@@ -66,9 +66,9 @@ xlim.1 <- c(-1.0, 0)
 xlim.2 <- c(-1.0, 0)
 xlim.3 <- c(-1.0, 0)
 
-text_shift.1 <- 0.07
-text_shift.2 <- 0.07
-text_shift.3 <- 0.07
+text_shift.1 <- 0.065
+text_shift.2 <- 0.065
+text_shift.3 <- 0.065
 
 panel.width <- c(0.75, 0.73, 0.70, 0.55)
 

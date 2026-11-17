@@ -40,28 +40,28 @@ group_names <- c(
   "Arm 5: SBT, SBT, No, No",
   "Arm 6: SBT, No, SBT, No"
 )
-
+group_names <- group_names[c(1, 2, 4, 6, 3, 5)]
 color.arm <- data.frame(arms = group_names, color = Colo)
 Title.1 <- TeX(" (A) Using Tanzania's data only")
 ATE.1 <- colSums(JSTVC_Tanzania.ATE)
 
 ATE.2 <- True.Tanzania[5, ] - True.Tanzania[1, ]
-Title.2 <- " (B) Reduction-based"
+Title.2 <- " (B) Observed reduction (OR)"
 
 ranking.1 <- order(as.numeric(ATE.1))
 ranking.2 <- order(as.numeric(ATE.2))
 
-group_names <- group_names[order(ATE.1)]
+# group_names <- group_names[order(ATE.1)]
 causal_effect.1 <- ATE.1[order(ATE.1)]
 causal_effect.2 <- ATE.2[order(ATE.1)]
 
 xlim.1 <- c(-1.4, 0)
 xlim.2 <- c(-0.2, 0)
 
-text_shift.1 <- 0.07
-text_shift.2 <- 0.0245
+text_shift.1 <- 0.080
+text_shift.2 <- 0.023
 
-panel.width <- c(0.75, 0.6, 0.6)
+panel.width <- c(0.75, 0.63, 0.6)
 
 pdf(file = file.path(figure_dir, "FigS18_Ranks_Tanzania.pdf"), width = 10, height = 5)
 
@@ -133,7 +133,7 @@ plot(
 )
 axis(1, labels = FALSE, tck = 0)
 mtext(Title.2, side = 3, line = 2.8, adj = 0.1, cex = 1.3)
-mtext(expression(ATE == Y[5] - Y[1]), side = 3, line = 0.2, adj = 0.95, cex = 1)
+mtext(expression(OR == Y[5] - Y[1]), side = 3, line = 0.2, adj = 0.95, cex = 1)
 mtext(
   paste0(
     "(", ranking.2[1], ", ", ranking.2[2], ", ", ranking.2[3], ", ",

@@ -22,6 +22,7 @@
 #' @param plot Logical; whether to create plots.
 #' @param positive Logical; whether to enforce positivity.
 #' @param MCMC Logical; whether to use the MCMC routine.
+#' @param RSR Logical; whether to impose orthogonality restriction.
 .VB.EnKF <- function (data,
                       test            = NULL,
                       prior           = NULL,
@@ -43,7 +44,8 @@
                       tol.real        = 0.001,
                       plot            = TRUE,
                       positive        = TRUE,
-                      MCMC            = FALSE)
+                      MCMC            = FALSE,
+                      RSR             = FALSE)
 {
   compute_good_of_fitting <- function(obs, eta.samples, sigma.info) {
     obs.vec <- as.vector(obs)
@@ -363,6 +365,12 @@
 
 
     G.Mat <- make.G.Mat(data = data, test = test)#, ini.IEnKF.Input = ini.IEnKF.Input)
+
+    # RSR <- TRUE
+    if (RSR) {
+      G.Mat <- restrict_G_Mat(G.Mat, data)
+    }
+
     mcmc.random.effect.burnin <- 1e4
     mcmc.random.effect.draws <- setNames(vector("list", PG), names(G.Mat$data.G.Mat))
     mcmc.random.effect.iterations <- integer(0)

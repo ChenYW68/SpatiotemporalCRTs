@@ -41,6 +41,7 @@ group_names <- c(
   "Arm 5: SBT, SBT, No, No",
   "Arm 6: SBT, No, SBT, No"
 )
+group_names <- group_names[c(1, 2, 4, 6, 3, 5)]
 color.arm <- data.frame(arms = group_names, color = Colo)
 
 Title.1 <- TeX(" (A) JSTVC$_{-IE}$ ")
@@ -56,7 +57,7 @@ ranking.1 <- order(as.numeric(ATE.1))
 ranking.2 <- order(as.numeric(ATE.2))
 ranking.3 <- order(as.numeric(ATE.3))
 
-group_names <- group_names[order(ATE.1)]
+# group_names <- group_names[order(ATE.1)]
 causal_effect.1 <- ATE.1[order(ATE.1)]
 causal_effect.2 <- ATE.2[order(ATE.1)]
 causal_effect.3 <- ATE.3[order(ATE.1)]
@@ -65,11 +66,11 @@ xlim.1 <- c(-0.3, 0.2)
 xlim.2 <- c(-0.7, 0)
 xlim.3 <- c(-0.7, 0)
 
-text_shift.1.neg <- 0.025
-text_shift.1.pos <- -0.029
-text_shift.2 <- 0.045
-text_shift.3.neg <- 0.045
-text_shift.3.pos <- -0.06
+text_shift.1.neg <- 0.03
+text_shift.1.pos <- -0.04
+text_shift.2 <- 0.055
+text_shift.3.neg <- 0.055
+text_shift.3.pos <- -0.07
 
 panel.width <- c(0.55, 0.55, 0.55, 0.4)
 
@@ -129,7 +130,7 @@ for (i in seq_along(group_names)) {
   text(
     x = ifelse(causal_effect.1[i] < 0, causal_effect.1[i] + text_shift.1.neg, causal_effect.1[i] + text_shift.1.pos),
     y = y_center,
-    labels = sprintf("%.2f", causal_effect.1[i]),
+    labels = sprintf("%.3f", causal_effect.1[i]),
     col = "black",
     adj = 0.4
   )
@@ -172,7 +173,7 @@ for (i in seq_along(group_names)) {
   text(
     x = causal_effect.2[i] + text_shift.2,
     y = y_center,
-    labels = sprintf("%.2f", causal_effect.2[i]),
+    labels = sprintf("%.3f", causal_effect.2[i]),
     col = "black",
     adj = 0.5
   )
@@ -215,7 +216,7 @@ for (i in seq_along(group_names)) {
   text(
     x = ifelse(causal_effect.3[i] < 0, causal_effect.3[i] + text_shift.3.neg, causal_effect.3[i] + text_shift.3.pos),
     y = y_center,
-    labels = sprintf("%.2f", causal_effect.3[i]),
+    labels = sprintf("%.3f", causal_effect.3[i]),
     col = "black",
     adj = 0.5
   )

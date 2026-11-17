@@ -24,6 +24,7 @@
 #' @param plot Logical; whether to create plots.
 #' @param positive Logical; whether to enforce positivity.
 #' @param MCMC Logical; whether to use the MCMC routine.
+#' @param RSR Logical; whether to impose orthogonality restriction.
 JSTVC <- function(Fixed.effect.Data,
                  G.basic.data,
                  center.y        = FALSE,
@@ -47,7 +48,8 @@ JSTVC <- function(Fixed.effect.Data,
                  seed            = 1234,
                  plot            = TRUE,
                  positive        = TRUE,
-                 MCMC            = FALSE)
+                 MCMC            = FALSE,
+                 RSR             = FALSE)
 {
   call <- match.call()
 
@@ -212,7 +214,8 @@ JSTVC <- function(Fixed.effect.Data,
                              tol.real        = tol.real,
                              plot            = plot,
                              positive        = positive,
-                             MCMC            = MCMC)
+                             MCMC            = MCMC,
+                             RSR             = RSR)
     CV.Re$Call   <- call
     class(CV.Re) <- "JSTVCs"
   }else {
@@ -245,7 +248,8 @@ JSTVC <- function(Fixed.effect.Data,
                        tol.real        = tol.real,
                        plot            = plot,
                        positive        = positive,
-                       MCMC            = MCMC)
+                       MCMC            = MCMC,
+                       RSR             = RSR)
       CV.Re[[num]] <- R
     }
   }

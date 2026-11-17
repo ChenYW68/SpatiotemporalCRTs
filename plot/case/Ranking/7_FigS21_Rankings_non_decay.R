@@ -38,14 +38,16 @@ group_names <- c(
   "Arm 6: SBT, No, SBT, No"
 )
 
-color.arm <- data.frame(arms = group_names, color = Colo)
+
 
 Title.1 <- TeX(" With time-varying coefficients for IEs")
 ATE.1 <- colSums(JSTVC_non_decay.ATE)
 
 ranking.1 <- order(as.numeric(ATE.1))
 
-group_names <- group_names[order(ATE.1)]
+group_names <- group_names[c(1, 2, 4, 6, 3, 5)]
+color.arm <- data.frame(arms = group_names, color = Colo)
+
 causal_effect.1 <- ATE.1[order(ATE.1)]
 
 xlim.1       <- c(-0.31, 0.1)

@@ -129,8 +129,9 @@ source("./plot/case/EDA/FigS2_Boxplot.R")
 source("./plot/case/EDA/FigS3_Hist_transformation.R")
 source("./plot/case/EDA/FigS4_Variance_Relationships.R")
 #Generating tables for EDA
-source("./table/Table_S1_EDA_baseline.R")
-source("./table/Table_S2-S4_EDA_real_data.R")
+source("./table/Table_S1.R")
+source("./table/Table_S2_EDA_baseline.R")
+source("./table/Table_S3-S5_EDA_real_data.R")
 #**********************************************************************#
 #End of Part B.1
 
@@ -145,7 +146,7 @@ source("./table/Table_S2-S4_EDA_real_data.R")
 source("./R/Case/Section_4.1_JSTVC_CV_Predictions.R")
 
 # Table S14
-source("./table/Table_S14_Real_data.R")# based on results from CV
+source("./table/Table_S15_Real_data.R")# based on results from CV
 #**********************************************************************#
 #End of Part B.2
 
@@ -183,7 +184,7 @@ source("./R/Case/Section_4.3_(v)-4_Standard_JSTVC_Tanzania_mcmc.R")
 #*
 #**********************************************************************#
 #Generating tables/figures
-source("./plot/case/CV/Fig4_FigS27_Table_S15_CV_Fitting.R")
+source("./plot/case/CV/Fig4_FigS28_Table_S15_CV_Fitting.R")
 
 
 #-Assessing DE, IE, and ATE
@@ -203,24 +204,28 @@ source("./plot/case/Ranking/6_FigS18_Rankings_two_Tan.R")
 source("./plot/case/Fitting/FigS19_RealData_Trace_mcmc_vb_Kenya.R")
 source("./plot/case/Fitting/FigS20_RealData_Trace_mcmc_vb_Tanzania.R")
 
-# case = 1 for generating Fig 6 and Fig S22
-# case = 2 for generating Fig S24
-# case = 3 for generating Fig S25
-# case = 4 for generating Fig S23
-case <- 1
-source("./plot/case/Fitting/Fig6_FigS22_S23_S24_S25_DI_samples.R")
-case <- 2
-source("./plot/case/Fitting/Fig6_FigS22_S23_S24_S25_DI_samples.R")
-case <- 3
-source("./plot/case/Fitting/Fig6_FigS22_S23_S24_S25_DI_samples.R")
-case <- 4
-source("./plot/case/Fitting/Fig6_FigS22_S23_S24_S25_DI_samples.R")
-
-
 source("./plot/case/Ranking/7_FigS21_Rankings_non_decay.R")
+source("./plot/case/Ranking/8_FigS22_Rankings_op_smooth.R")
+
+# case = 1 for generating Fig 6 and Fig S23
+# case = 2 for generating Fig S25
+# case = 3 for generating Fig S26
+# case = 4 for generating Fig S24
+case <- 1
+source("./plot/case/Fitting/Fig6_FigS23_S24_S25_S26_DI_samples.R")
+case <- 2
+source("./plot/case/Fitting/Fig6_FigS23_S24_S25_S26_DI_samples.R")
+case <- 3
+source("./plot/case/Fitting/Fig6_FigS23_S24_S25_S26_DI_samples.R")
+case <- 4
+source("./plot/case/Fitting/Fig6_FigS23_S24_S25_S26_DI_samples.R")
+
 
 source("./plot/case/Fitting/Fig7_Spatiotemporal_patterns.R")
-source("./plot/case/Fitting/FigS26_monitor_convergence_realData.R")
+source("./plot/case/Fitting/FigS27_monitor_convergence_realData.R")
+
+
+source("./table/Table_S16_S17_uncertainty.R")
 #**********************************************************************#
 #End of Part B.4
 

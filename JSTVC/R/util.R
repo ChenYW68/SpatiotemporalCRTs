@@ -630,6 +630,7 @@ plot_two_normal_distributions_samples <- function(mean1, sd1,
                                                   x.adjust = 0.05,
                                                   y.pos    = c(0.9, 0.84, 0.72, 0.60),
                                                   show.CI.label = TRUE) {
+  set.seed(1234)
   x <- seq(min(mean1 - 4 * sd1, mean2 - 4 * sd2),
            max(mean1 + 4 * sd1, mean2 + 4 * sd2),
            length.out = 100)
@@ -2068,3 +2069,53 @@ summarize_one_setting <- function(competing_path,
 
   invisible(list(Bias = Bias, SD = SD, MSE = MSE, EC = EC))
 }
+
+
+restrict_G_Mat <- function(G.Mat, data, tol = 1e-8) {
+
+  # Year-wise RSR, for the five-region JSTVC model.
+  # Assumes no shared spatiotemporal random field.
+
+  stopifnot(all(vapply(data, function(d) d$Pg == 0, logical(1))))
+
+  Nt <- data[[1]]$Nt
+  p <- data[[1]]$Px
+  n <- sum(vapply(data, function(d) d$n, numeric(1)))
+
+  # X is n x p at each year.
+  for (t in seq_len(Nt)) {
+
+    X_t <- do.call(rbind, lapply(data, function(d) {
+      matrix(d$X_ts[, t, ],
+             nrow = p, ncol = d$n) |> t()
+    }))
+
+    stopifnot(nrow(X_t) == n)
+
+    # QR projection, avoiding explicit inverse(X'X).
+    qrX <- qr(X_t, tol = tol)
+
+    for (name in names(G.Mat$data.G.Mat)) {
+
+      H_t <- matrix(
+        G.Mat$data.G.Mat[[name]][t, , ],
+        nrow = n
+      )
+
+      H_restricted <- H_t - qr.fitted(qrX, H_t)
+
+      G.Mat$data.G.Mat[[name]][t, , ] <-
+        H_restricted
+
+      err <- max(abs(crossprod(X_t, H_restricted)))
+
+      if (err > 1e-5 * max(1, max(abs(H_t)))) {
+        warning("RSR orthogonality check: ", name,
+                ", year ", t, ", error = ", err)
+      }
+    }
+  }
+
+  G.Mat
+}
+
