@@ -10,6 +10,11 @@ Schistosomiasis, a neglected tropical parasitic disease, is prevalent in Africa,
 - This project involves a CRT with six intervention arms
 - Each arm received one of three treatment options (SBT, CWT, or no treatment) annually from the first to the fourth year
 
+## Scientific questions
+- Do the MDA treatment sequences evaluated in the SCORE CRT differ significantly in their treatment effects?
+- To what extent do the benefits of previous MDA treatments persist into untreated years and influence the effectiveness of subsequent treatment sequences?
+- How does spatiotemporal heterogeneity in schistosomiasis transmission influence the effectiveness and ranking of MDA treatment sequences?
+
 ## Our methodology
 Motivated by the need to identify optimal treatment regimens in the Schistosomiasis Consortium for Operational Research and Evaluation CRT, this study addresses two major methodological challenges in estimating treatment effects: (1) substantial bias arising  from inadequate accounting for Indirect Effects (IEs) and time-varying Direct Effects (DEs) and (2) large variance from insufficient consideration of intrinsic dependencies. We identify optimal treatment regimens by evaluating differences through two components: DEs from the most recent treatment and IEs from historical treatment trajectories. To efficiently estimate DEs and IEs, we develop a Joint Spatiotemporal Varying Coefficient (JSTVC) model. JSTVC accounts for spatiotemporal dependencies and regional heterogeneities, while also capturing spatial anisotropic patterns associated with schistosomiasis transmission. 
 
